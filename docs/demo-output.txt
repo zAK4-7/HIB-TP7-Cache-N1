@@ -1,0 +1,19 @@
+﻿
+=== Dataset: 20 authors x 5 books ===
+=== 1. Naive read (N+1) ===
+  statements=1, L2 hits=120, L2 misses=0, 35 ms
+=== 2. JOIN FETCH ===
+  statements=1, L2 hits=0, L2 misses=0, 71 ms
+=== 3. Entity Graph ===
+  statements=1, L2 hits=0, L2 misses=0, 26 ms
+=== 4. Second level cache (same entity read twice) ===
+  statements=0, L2 hits=2, L2 misses=0, 6 ms
+=== 5. N+1 measured WITHOUT any cache ===
+  naive read (no cache) : 21 SQL statements
+  JOIN FETCH  (no cache) : 1 SQL statement(s)
+  -> N+1 overhead: 20 extra round trips for 20 authors
+=== Summary ===
+  naive=1 statements, join fetch=1, entity graph=1
+  cache: 2 L2 hits for 2 reads of the same id
+
+
